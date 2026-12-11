@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://cm28di710gtwk"]
+
+[ext_resource type="Script" uid="uid://fdbc48cn6yt8" path="res://scenes/environment/fire_trap.gd" id="1_k3uf2"]
+[ext_resource type="Texture2D" uid="uid://c1cby38cedg5h" path="res://assets/tilesets/Tile Set.png.png" id="2_k3uf2"]
+[ext_resource type="Texture2D" uid="uid://biqnt5wy3vy36" path="res://assets/Environment/animations/purple_magic_flame_4x1.png" id="3_83361"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_37jbd"]
+atlas = ExtResource("3_83361")
+region = Rect2(0, 0, 128, 175)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x2yw2"]
+atlas = ExtResource("3_83361")
+region = Rect2(128, 0, 128, 175)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uog4s"]
+atlas = ExtResource("3_83361")
+region = Rect2(256, 0, 128, 175)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_61bxq"]
+atlas = ExtResource("3_83361")
+region = Rect2(384, 0, 128, 175)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_14cdr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_37jbd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x2yw2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uog4s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_61bxq")
+}],
+"loop": 1,
+"name": &"burn",
+"speed": 6.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_htemk"]
+size = Vector2(54, 60)
+
+[node name="FireTrap" type="Area2D" unique_id=1318362367]
+collision_layer = 0
+script = ExtResource("1_k3uf2")
+
+[node name="Flame_Old" type="Sprite2D" parent="." unique_id=141502788]
+visible = false
+texture_filter = 1
+position = Vector2(0, -32)
+texture = ExtResource("2_k3uf2")
+region_enabled = true
+region_rect = Rect2(748, 300, 62, 65)
+
+[node name="Flame" type="AnimatedSprite2D" parent="." unique_id=1655894721]
+texture_filter = 1
+position = Vector2(0, -33)
+scale = Vector2(0.38, 0.38)
+sprite_frames = SubResource("SpriteFrames_14cdr")
+animation = &"burn"
+frame_progress = 0.6462908
+
+[node name="Hitbox" type="CollisionShape2D" parent="." unique_id=1452286646]
+position = Vector2(0, -30)
+shape = SubResource("RectangleShape2D_htemk")
+disabled = true
+
+[node name="CycleTimer" type="Timer" parent="." unique_id=1589014511]
+one_shot = true

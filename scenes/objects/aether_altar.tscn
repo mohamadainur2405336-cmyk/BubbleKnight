@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://xy0pq60hgedp"]
+
+[ext_resource type="Script" uid="uid://h1xogti26ybw" path="res://scripts/objects/aether_altar.gd" id="1_tlqps"]
+[ext_resource type="FontFile" uid="uid://dodofxe35luow" path="res://assets/font/Cinzel-SemiBold.ttf" id="2_3pitm"]
+[ext_resource type="Texture2D" uid="uid://cbyeyjt0yukbi" path="res://assets/objects/aether_altar.png" id="2_mgr16"]
+[ext_resource type="Texture2D" uid="uid://batlj6boe70kk" path="res://assets/objects/Ornate Purple-Gold Fantasy UI Frame.png" id="2_oddjs"]
+[ext_resource type="FontFile" uid="uid://61328qxcu54e" path="res://assets/font/Marcellus-Regular.ttf" id="3_2ib42"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_silw7"]
+radius = 80.0
+
+[node name="AetherAltar" type="Area2D" unique_id=450372713]
+scale = Vector2(0.75, 0.75)
+collision_layer = 0
+script = ExtResource("1_tlqps")
+altar_title_font = ExtResource("2_3pitm")
+altar_body_font = ExtResource("3_2ib42")
+altar_popup_border = ExtResource("2_oddjs")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1561253015]
+position = Vector2(0, -113)
+scale = Vector2(0.18, 0.18)
+texture = ExtResource("2_mgr16")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1010451822]
+position = Vector2(1, -72)
+shape = SubResource("CircleShape2D_silw7")
+
+[node name="InteractionPrompt" type="Label" parent="." unique_id=658529486]
+visible = false
+offset_left = -120.0
+offset_top = -245.0
+offset_right = 120.0
+offset_bottom = -215.0
+theme_override_font_sizes/font_size = 14
+text = "TEKAN F UNTUK BERINTERAKSI"
+horizontal_alignment = 1

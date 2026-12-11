@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="CharacterProfile" format=3 uid="uid://dqgdcijfbiepl"]
+
+[ext_resource type="Script" uid="uid://b8wxpunr3ucmj" path="res://scripts/dialogue/character_profile.gd" id="1_8ffyh"]
+
+[resource]
+script = ExtResource("1_8ffyh")
+metadata/_custom_type_script = "uid://b8wxpunr3ucmj"

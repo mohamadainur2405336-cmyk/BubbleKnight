@@ -1,0 +1,527 @@
+[gd_scene format=3 uid="uid://c7yoyse2yyccf"]
+
+[ext_resource type="PackedScene" uid="uid://y7m7tfd6bek5" path="res://scenes/player/player.tscn" id="1_v3jwx"]
+[ext_resource type="PackedScene" uid="uid://cd7heycnxdnsi" path="res://scenes/enemies/crimson_knight.tscn" id="2_3o4hf"]
+[ext_resource type="PackedScene" uid="uid://23gtikk4rx1u" path="res://scenes/enemies/violet_crystal_wraith.tscn" id="3_v3jwx"]
+[ext_resource type="Texture2D" uid="uid://6cfqls6w6tp7" path="res://assets/backgrounds/level_03_crimson_keep.png" id="4_fhtlr"]
+[ext_resource type="PackedScene" uid="uid://dnbtj8o376p4n" path="res://scenes/boss/crimson_sovereign.tscn" id="4_hoi6r"]
+[ext_resource type="Script" uid="uid://dbfnwi2jwr51f" path="res://scripts/ui/hud.gd" id="4_wqc21"]
+[ext_resource type="PackedScene" uid="uid://d2xafuu3gd00k" path="res://scenes/ui/main_menu.tscn" id="5_as56f"]
+[ext_resource type="Script" uid="uid://ca0g10weqc2is" path="res://scripts/environment/spike_hazard.gd" id="5_qinuk"]
+[ext_resource type="Script" uid="uid://dc5i2uebojga3" path="res://scripts/audio/in_game_bgm.gd" id="8_ub2g2"]
+[ext_resource type="PackedScene" uid="uid://boolqio0mvnci" path="res://scenes/objects/door.tscn" id="9_5kcyv"]
+[ext_resource type="PackedScene" uid="uid://xy0pq60hgedp" path="res://scenes/objects/aether_altar.tscn" id="12_2qh08"]
+[ext_resource type="PackedScene" uid="uid://c3w8thqjn0elm" path="res://scenes/objects/learning_chest.tscn" id="13_ub2g2"]
+[ext_resource type="PackedScene" uid="uid://brnktduspfn02" path="res://scenes/items/collectible_item.tscn" id="14_5kcyv"]
+[ext_resource type="Texture2D" uid="uid://du360ae4xwec8" path="res://assets/items/light_fragment.png" id="15_maqou"]
+[ext_resource type="Texture2D" uid="uid://du881mpat4x75" path="res://assets/items/guardian_sigil.png" id="16_q45qh"]
+[ext_resource type="Texture2D" uid="uid://d343oulasrbql" path="res://assets/items/void_core.png" id="17_md1gc"]
+[ext_resource type="Script" uid="uid://c8dkq1hgyvy31" path="res://scripts/dialogue/level_1_intro.gd" id="18_5kcyv"]
+[ext_resource type="PackedScene" uid="uid://6tgnpfneu02b" path="res://scenes/cutscene/ending_cutscene.tscn" id="19_q45qh"]
+[ext_resource type="Script" uid="uid://dsuyp3fx80ala" path="res://scripts/cutscene/ending_cutscene.gd" id="20_md1gc"]
+[ext_resource type="PackedScene" uid="uid://cjq4hn4sn4ant" path="res://scenes/ui/inventory_hud.tscn" id="20_q45qh"]
+
+[sub_resource type="Theme" id="Theme_14cdr"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_htemk"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_htemk"]
+size = Vector2(2000, 80)
+
+[sub_resource type="TileSet" id="TileSet_htemk"]
+tile_size = Vector2i(32, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_14cdr"]
+size = Vector2(82.5, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q4lci"]
+size = Vector2(220.5, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pj0hq"]
+size = Vector2(191.5, 2)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ugcl7"]
+size = Vector2(266, 14)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0kyq7"]
+size = Vector2(142, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pp1to"]
+size = Vector2(143.625, 5.25)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wn4hl"]
+size = Vector2(140.25, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j0u46"]
+size = Vector2(223.75, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ypw1k"]
+size = Vector2(306.1875, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q5a84"]
+size = Vector2(5, 94.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r5lwn"]
+size = Vector2(1179, 21)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nea8a"]
+size = Vector2(211.5, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vem05"]
+size = Vector2(153, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sh7p1"]
+size = Vector2(68, 5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b0jfs"]
+size = Vector2(32, 1000)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rkxbx"]
+size = Vector2(32, 1000)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8jlc2"]
+size = Vector2(99, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dxyho"]
+size = Vector2(144, 35)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8b0jg"]
+size = Vector2(100, 41)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_an1i0"]
+size = Vector2(107, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2in0h"]
+size = Vector2(104, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xpqwo"]
+size = Vector2(36, 20)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_3n38n"]
+radius = 9.448883
+height = 40.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ape04"]
+radius = 16.03122
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_da0x1"]
+radius = 12.0
+
+[node name="Level03_CrimsonKeep" type="Node2D" unique_id=1290948271]
+y_sort_enabled = true
+
+[node name="Player" parent="." unique_id=1547845108 instance=ExtResource("1_v3jwx")]
+position = Vector2(45, 455)
+
+[node name="CrimsonKnight" parent="." unique_id=63596771 instance=ExtResource("2_3o4hf")]
+y_sort_enabled = true
+position = Vector2(270, 542)
+patrol_distance = 80.0
+
+[node name="CrimsonKnight4" parent="." unique_id=2098320043 instance=ExtResource("2_3o4hf")]
+y_sort_enabled = true
+position = Vector2(304, 698)
+patrol_distance = 80.0
+
+[node name="CrimsonKnight2" parent="." unique_id=1380316005 instance=ExtResource("2_3o4hf")]
+y_sort_enabled = true
+position = Vector2(461, 441)
+patrol_distance = 80.0
+
+[node name="CrimsonKnight3" parent="." unique_id=88879135 instance=ExtResource("2_3o4hf")]
+y_sort_enabled = true
+position = Vector2(554, 543)
+patrol_distance = 80.0
+
+[node name="VioletCrystalWraith" parent="." unique_id=1519741075 instance=ExtResource("3_v3jwx")]
+y_sort_enabled = true
+position = Vector2(829, 504)
+
+[node name="VioletCrystalWraith2" parent="." unique_id=1265267925 instance=ExtResource("3_v3jwx")]
+y_sort_enabled = true
+position = Vector2(1145, 419)
+
+[node name="VioletCrystalWraith3" parent="." unique_id=2012139026 instance=ExtResource("3_v3jwx")]
+y_sort_enabled = true
+position = Vector2(1572, 578)
+
+[node name="CrimsonSovereign" parent="." unique_id=1664321134 instance=ExtResource("4_hoi6r")]
+y_sort_enabled = true
+position = Vector2(1809, 596)
+max_health = 1
+sprite_size_multiplier = 0.75
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=266025240]
+script = ExtResource("4_wqc21")
+main_menu_scene = ExtResource("5_as56f")
+current_level_number = 3
+
+[node name="HealthPanel" type="PanelContainer" parent="HUD" unique_id=779119359]
+anchors_preset = -1
+offset_left = 24.0
+offset_top = 24.0
+offset_right = 284.0
+offset_bottom = 104.0
+tooltip_text = "HEALTH 5 / 5"
+theme = SubResource("Theme_14cdr")
+theme_override_styles/panel = SubResource("StyleBoxEmpty_htemk")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD/HealthPanel" unique_id=2082394965]
+layout_mode = 2
+
+[node name="HealthLabel" type="Label" parent="HUD/HealthPanel/VBoxContainer" unique_id=1815130529]
+layout_mode = 2
+
+[node name="HealthBar" type="ProgressBar" parent="HUD/HealthPanel/VBoxContainer" unique_id=626038752]
+custom_minimum_size = Vector2(220, 24)
+layout_mode = 2
+max_value = 5.0
+value = 5.0
+show_percentage = false
+
+[node name="EnergyLabel" type="Label" parent="HUD/HealthPanel/VBoxContainer" unique_id=2008335739]
+layout_mode = 2
+text = "ENERGY 0 / 100"
+
+[node name="EnergyBar" type="ProgressBar" parent="HUD/HealthPanel/VBoxContainer" unique_id=940629872]
+custom_minimum_size = Vector2(220, 24)
+layout_mode = 2
+show_percentage = false
+
+[node name="CoinsLabel" type="Label" parent="HUD/HealthPanel/VBoxContainer" unique_id=1453815536]
+layout_mode = 2
+text = "COINS 0"
+
+[node name="GameOverOverlay" type="Control" parent="HUD" unique_id=17317552]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="ColorRect" parent="HUD/GameOverOverlay" unique_id=959894348]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.27450982)
+
+[node name="CenterContainer" type="CenterContainer" parent="HUD/GameOverOverlay" unique_id=758506921]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="GameOverPanel" type="PanelContainer" parent="HUD/GameOverOverlay/CenterContainer" unique_id=2025851442]
+custom_minimum_size = Vector2(380, 220)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD/GameOverOverlay/CenterContainer/GameOverPanel" unique_id=753818070]
+layout_mode = 2
+
+[node name="GameOverLabel" type="Label" parent="HUD/GameOverOverlay/CenterContainer/GameOverPanel/VBoxContainer" unique_id=736390327]
+layout_mode = 2
+theme_override_font_sizes/font_size = 42
+text = "GAME OVER"
+horizontal_alignment = 1
+
+[node name="RetryButton" type="Button" parent="HUD/GameOverOverlay/CenterContainer/GameOverPanel/VBoxContainer" unique_id=1180918685]
+custom_minimum_size = Vector2(180, 48)
+layout_mode = 2
+text = "PLAY AGAIN"
+
+[node name="Environment" type="Node2D" parent="." unique_id=1724470872]
+
+[node name="Scenery" type="Node2D" parent="Environment" unique_id=724098934]
+
+[node name="BackgroundWorld" type="Node2D" parent="Environment/Scenery" unique_id=1118436485]
+z_index = -10
+
+[node name="BackgroundImage" type="Sprite2D" parent="Environment/Scenery/BackgroundWorld" unique_id=1622740756]
+texture_filter = 1
+position = Vector2(0, 5)
+texture = ExtResource("4_fhtlr")
+centered = false
+
+[node name="Terrain" type="Node2D" parent="Environment" unique_id=796938514]
+
+[node name="Ground" type="StaticBody2D" parent="Environment/Terrain" unique_id=1645248641]
+visible = false
+position = Vector2(1000, 680)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Environment/Terrain/Ground" unique_id=885785627]
+position = Vector2(-3, 14)
+shape = SubResource("RectangleShape2D_htemk")
+disabled = true
+
+[node name="SolidGround" type="TileMapLayer" parent="Environment/Terrain" unique_id=2129910408]
+tile_set = SubResource("TileSet_htemk")
+
+[node name="Platform" type="Node2D" parent="Environment/Terrain" unique_id=1387621676]
+
+[node name="Platform_Start" type="StaticBody2D" parent="Environment/Terrain/Platform" unique_id=52043326]
+position = Vector2(225, 456)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Environment/Terrain/Platform/Platform_Start" unique_id=2065085596]
+position = Vector2(-184.25, 68)
+shape = SubResource("RectangleShape2D_14cdr")
+
+[node name="Platform_LeftMid" type="StaticBody2D" parent="Environment/Terrain/Platform" unique_id=930704727]
+position = Vector2(736, 454)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Environment/Terrain/Platform/Platform_LeftMid" unique_id=1666754878]
+position = Vector2(-243, 7)
+shape = SubResource("RectangleShape2D_q4lci")
+
+[node name="Platform_SpikeBase_Leftse_" type="StaticBody2D" parent="Environment/Terrain/Platform" unique_id=1928119432]
+position = Vector2(609, 626)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Environment/Terrain/Platform/Platform_SpikeBase_Leftse_" unique_id=1729025616]
+position = Vector2(-23, -61)
+shape = SubResource("RectangleShape2D_pj0hq")
+
+[node name="Platform_CenterHanging" type="StaticBody2D" parent="Environment/Terrain/Platform" unique_id=1812918950]
+position = Vector2(1048, 526)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Environment/Terrain/Platform/Platform_CenterHanging" unique_id=1630118559]
+position = Vector2(-763, 37)
+shape = SubResource("RectangleShape2D_ugcl7")
+
+[node name="Platform_CrystalLedge" type="StaticBody2D" parent="Environment/Terrain/Platform" unique_id=1612779418]
+position = Vector2(484, 304)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Environment/Terrain/Platform/Platform_CrystalLedge" unique_id=869193381]
+position = Vector2(311, 97)
+shape = SubResource("RectangleShape2D_0kyq7")
+
+[node name="Platform_ExitWalkway" type="StaticBody2D" parent="Environment/Terrain/Platform" unique_id=1566149543]
+position = Vector2(1713, 418)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Environment/Terrain/Platform/Platform_ExitWalkway" unique_id=1871767567]
+position = Vector2(-736.1875, 27.375)
+shape = SubResource("RectangleShape2D_pp1to")
+
+[node name="Platform_LowerRoute" type="StaticBody2D" parent="Environment/Terrain/Platform" unique_id=1046893660]
+position = Vector2(1497, 674)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Environment/Terrain/Platform/Platform_LowerRoute" unique_id=51004506]
+position = Vector2(-1003.125, -13)
+shape = SubResource("RectangleShape2D_wn4hl")
+
+[node name="Plaform_CenterHanging2" type="StaticBody2D" parent="Environment/Terrain/Platform" unique_id=1571038761]
+position = Vector2(1046, 352)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Environment/Terrain/Platform/Plaform_CenterHanging2" unique_id=513649088]
+position = Vector2(-215, 183)
+shape = SubResource("RectangleShape2D_j0u46")
+
+[node name="Platform_SpikeBase" type="StaticBody2D" parent="Environment/Terrain/Platform" unique_id=1128313425]
+position = Vector2(364, 654)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Environment/Terrain/Platform/Platform_SpikeBase" unique_id=1391708325]
+position = Vector2(-42.09375, 80)
+shape = SubResource("RectangleShape2D_ypw1k")
+
+[node name="Platform_SpikeLeft" type="StaticBody2D" parent="Environment/Terrain/Platform" unique_id=789617835]
+position = Vector2(217, 566)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Environment/Terrain/Platform/Platform_SpikeLeft" unique_id=1076242992]
+position = Vector2(456.75, -126.5)
+rotation = 1.5707964
+shape = SubResource("RectangleShape2D_q5a84")
+
+[node name="Platform_ExitWalk" type="StaticBody2D" parent="Environment/Terrain/Platform" unique_id=1581719957]
+position = Vector2(1495, 440)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Environment/Terrain/Platform/Platform_ExitWalk" unique_id=613081628]
+position = Vector2(-37.5, 185)
+shape = SubResource("RectangleShape2D_r5lwn")
+
+[node name="Platform_Startin" type="StaticBody2D" parent="Environment/Terrain/Platform" unique_id=241505410]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Environment/Terrain/Platform/Platform_Startin" unique_id=1956132789]
+position = Vector2(105, 645)
+shape = SubResource("RectangleShape2D_nea8a")
+
+[node name="Platform_Exit" type="StaticBody2D" parent="Environment/Terrain/Platform" unique_id=39054173]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Environment/Terrain/Platform/Platform_Exit" unique_id=2119799035]
+position = Vector2(859.5, 717)
+shape = SubResource("RectangleShape2D_vem05")
+
+[node name="Platfrom_Down" type="StaticBody2D" parent="Environment/Terrain/Platform" unique_id=371832547]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Environment/Terrain/Platform/Platfrom_Down" unique_id=103809950]
+position = Vector2(684, 698)
+shape = SubResource("RectangleShape2D_sh7p1")
+
+[node name="WorldBoundaries" type="Node2D" parent="Environment/Terrain" unique_id=1146525680]
+
+[node name="Boundary_Left" type="StaticBody2D" parent="Environment/Terrain/WorldBoundaries" unique_id=1525766561]
+position = Vector2(0, 384)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Environment/Terrain/WorldBoundaries/Boundary_Left" unique_id=1247686739]
+shape = SubResource("RectangleShape2D_b0jfs")
+
+[node name="Boundary_Right" type="StaticBody2D" parent="Environment/Terrain/WorldBoundaries" unique_id=1968001341]
+position = Vector2(2048, 384)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Environment/Terrain/WorldBoundaries/Boundary_Right" unique_id=590508957]
+shape = SubResource("RectangleShape2D_rkxbx")
+
+[node name="Hazards" type="Node2D" parent="Environment" unique_id=1883001874]
+
+[node name="SpikeHazard" type="Area2D" parent="Environment/Hazards" unique_id=353708225]
+script = ExtResource("5_qinuk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Environment/Hazards/SpikeHazard" unique_id=1904095048]
+position = Vector2(616, 545)
+shape = SubResource("RectangleShape2D_8jlc2")
+
+[node name="SpikeHazard1" type="Area2D" parent="Environment/Hazards" unique_id=342777550]
+script = ExtResource("5_qinuk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Environment/Hazards/SpikeHazard1" unique_id=768207584]
+position = Vector2(808, 510)
+shape = SubResource("RectangleShape2D_dxyho")
+
+[node name="SpikeHazard2" type="Area2D" parent="Environment/Hazards" unique_id=1686651722]
+script = ExtResource("5_qinuk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Environment/Hazards/SpikeHazard2" unique_id=227273150]
+position = Vector2(997, 586.5)
+shape = SubResource("RectangleShape2D_8b0jg")
+
+[node name="SpikeHazard3" type="Area2D" parent="Environment/Hazards" unique_id=586768211]
+script = ExtResource("5_qinuk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Environment/Hazards/SpikeHazard3" unique_id=1424513847]
+position = Vector2(535.5, 445)
+shape = SubResource("RectangleShape2D_an1i0")
+
+[node name="SpikeHazard4" type="Area2D" parent="Environment/Hazards" unique_id=256747810]
+script = ExtResource("5_qinuk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Environment/Hazards/SpikeHazard4" unique_id=854998770]
+position = Vector2(791, 388)
+shape = SubResource("RectangleShape2D_2in0h")
+
+[node name="SpikeHazard5" type="Area2D" parent="Environment/Hazards" unique_id=1543647114]
+script = ExtResource("5_qinuk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Environment/Hazards/SpikeHazard5" unique_id=1189075990]
+position = Vector2(929, 441)
+shape = SubResource("RectangleShape2D_xpqwo")
+
+[node name="Interactables" type="Node2D" parent="Environment" unique_id=794440467]
+
+[node name="Decorations" type="Node2D" parent="Environment" unique_id=977544550]
+
+[node name="Bloodmoon_Props" type="Node2D" parent="Environment/Decorations" unique_id=1991770071]
+texture_filter = 1
+
+[node name="InGameBGM" type="Node" parent="." unique_id=637381484]
+script = ExtResource("8_ub2g2")
+
+[node name="AetherAltar" parent="." unique_id=450372713 instance=ExtResource("12_2qh08")]
+z_index = -1
+y_sort_enabled = true
+position = Vector2(1440, 606)
+
+[node name="LearningChest" parent="." unique_id=1454848523 instance=ExtResource("13_ub2g2")]
+z_index = -1
+y_sort_enabled = true
+position = Vector2(1702.0001, 578)
+scale = Vector2(0.75, 0.75)
+lesson_title = "PUBLIC ACCESS"
+lesson_description = "Public adalah access modifier yang memungkinkan atribut atau metode diakses dari class lain.
+
+Dengan menggunakan public, suatu class dapat menyediakan fungsi yang bisa digunakan oleh objek atau class lain tanpa harus mengetahui seluruh proses internalnya."
+code_example = "class AetherPortal {
+    public void activatePortal() {
+        System.out.println(\"Portal Activated\");
+    }
+}"
+question_text = "Jika sebuah metode menggunakan access modifier public, bagaimana class lain dapat mengakses metode tersebut?"
+answer_options = Array[String](["A. Hanya bisa dipanggil dari dalam class itu sendiri.", "B. Tidak dapat dipanggil oleh class lain.", "C. Dapat diakses oleh class lain."])
+correct_answer_index = 2
+hint_text = "Public memberikan akses yang lebih terbuka. Bayangkan fungsi portal yang dapat dipanggil oleh objek atau class lain."
+
+[node name="Door" parent="." unique_id=1813408385 instance=ExtResource("9_5kcyv")]
+position = Vector2(1887, 525)
+scale = Vector2(0.4499954, 0.4499954)
+next_scene_path = ""
+is_final_level = true
+learning_chest_path = NodePath("../LearningChest")
+
+[node name="DoorVisual" parent="Door" index="0" unique_id=1065958531]
+visible = false
+
+[node name="LightFragment" parent="." unique_id=942490411 instance=ExtResource("14_5kcyv")]
+position = Vector2(1290, 586)
+pickup_message = "Aku menemukan pecahan energi cahaya. Energi ini terasa sangat kuat."
+glow_color = Color(0.4, 0.8509804, 1, 1)
+
+[node name="Sprite2D" parent="LightFragment" index="0" unique_id=1717389532]
+position = Vector2(-0.40002435, 0.59997565)
+scale = Vector2(0.05, 0.05)
+texture = ExtResource("15_maqou")
+
+[node name="CollisionShape2D" parent="LightFragment" index="1" unique_id=1020246924]
+position = Vector2(-0.4000244, -0.4000244)
+scale = Vector2(0.74082714, 1)
+shape = SubResource("CapsuleShape2D_3n38n")
+
+[node name="GuardianSigil" parent="." unique_id=1110883035 instance=ExtResource("14_5kcyv")]
+position = Vector2(679, 401)
+item_id = "guardian_sigil"
+item_name = "Guardian Sigil"
+pickup_message = "Sebuah simbol kuno. Energi di dalamnya dapat memperkuat perlindunganku."
+glow_color = Color(0.70980394, 0.4862745, 1, 1)
+
+[node name="Sprite2D" parent="GuardianSigil" index="0" unique_id=1717389532]
+position = Vector2(0.59994507, -4.3999863)
+scale = Vector2(0.05, 0.05)
+texture = ExtResource("16_q45qh")
+
+[node name="CollisionShape2D" parent="GuardianSigil" index="1" unique_id=1020246924]
+position = Vector2(1, -6)
+shape = SubResource("CircleShape2D_ape04")
+
+[node name="VoidCore" parent="." unique_id=1428842773 instance=ExtResource("14_5kcyv")]
+position = Vector2(684, 672)
+item_id = "void_core"
+item_name = "Void Core"
+pickup_message = "Energi gelap dalam inti ini sangat kuat. Aku harus memanfaatkannya dengan hati-hati."
+glow_color = Color(1, 0.32156864, 0.43529412, 1)
+
+[node name="Sprite2D" parent="VoidCore" index="0" unique_id=1717389532]
+position = Vector2(0.59996796, -0.40002632)
+scale = Vector2(0.05, 0.05)
+texture = ExtResource("17_md1gc")
+
+[node name="CollisionShape2D" parent="VoidCore" index="1" unique_id=1020246924]
+position = Vector2(0.5999756, -1.4000854)
+shape = SubResource("CircleShape2D_da0x1")
+
+[node name="StoryIntro" type="Node" parent="." unique_id=1526382745]
+script = ExtResource("18_5kcyv")
+level_name = "Crimson Keep"
+learning_chest_path = NodePath("../LearningChest")
+boss_node_path = NodePath("../CrimsonSovereign")
+
+[node name="EndingCutscene" parent="." unique_id=169092456 instance=ExtResource("19_q45qh")]
+script = ExtResource("20_md1gc")
+main_menu_scene = ExtResource("5_as56f")
+
+[node name="InventoryHUD" parent="." unique_id=1849612494 instance=ExtResource("20_q45qh")]
+
+[editable path="Door"]
+[editable path="LightFragment"]
+[editable path="GuardianSigil"]
+[editable path="VoidCore"]

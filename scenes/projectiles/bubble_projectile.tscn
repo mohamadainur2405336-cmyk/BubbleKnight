@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://btwclvwe6ebk1" path="res://scripts/projectiles/bubble_projectile.gd" id="1_x6g27"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_htemk"]
-radius = 12.0
+radius = 20.0
 
 [node name="BubbleProjectile" type="Area2D" unique_id=1453307480]
 script = ExtResource("1_x6g27")

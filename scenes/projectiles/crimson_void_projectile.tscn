@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://bohkr1dbd6l87"]
+
+[ext_resource type="Script" uid="uid://cq7p1hxpd7llu" path="res://scripts/projectiles/crimson_void_projectile.gd" id="1_3rjpa"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_htemk"]
+radius = 30.0
+
+[node name="CrimsonVoidProjectile" type="Area2D" unique_id=399561324]
+script = ExtResource("1_3rjpa")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1238488214]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=562200108]
+shape = SubResource("CircleShape2D_htemk")

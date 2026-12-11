@@ -1,0 +1,89 @@
+[gd_scene format=3 uid="uid://boolqio0mvnci"]
+
+[ext_resource type="Script" uid="uid://cuvfkvf4qiqw6" path="res://scripts/objects/door.gd" id="1_uw3m6"]
+[ext_resource type="Texture2D" uid="uid://bec5l4hwmg2yx" path="res://assets/doors/portal_door_spritesheet.png" id="1_yar34"]
+
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uw3m6"]
+atlas = ExtResource("1_yar34")
+region = Rect2(0, 768, 192, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yar34"]
+atlas = ExtResource("1_yar34")
+region = Rect2(0, 768, 192, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xm0wp"]
+atlas = ExtResource("1_yar34")
+region = Rect2(192, 768, 192, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aji8h"]
+atlas = ExtResource("1_yar34")
+region = Rect2(384, 768, 192, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w0irj"]
+atlas = ExtResource("1_yar34")
+region = Rect2(576, 768, 192, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vedx6"]
+atlas = ExtResource("1_yar34")
+region = Rect2(768, 768, 192, 256)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_htemk"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uw3m6")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yar34")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xm0wp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aji8h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w0irj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vedx6")
+}],
+"loop": 1,
+"name": &"open",
+"speed": 6.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ofk05"]
+size = Vector2(155, 252)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yar34"]
+size = Vector2(52, 204)
+
+[node name="Door" type="Node2D" unique_id=1813408385]
+script = ExtResource("1_uw3m6")
+next_scene_path = "res://scenes/main/level_02.tscn"
+
+[node name="DoorVisual" type="AnimatedSprite2D" parent="." unique_id=1065958531]
+texture_filter = 1
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_htemk")
+animation = &"open"
+
+[node name="InteractionArea" type="Area2D" parent="." unique_id=1444048254]
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea" unique_id=282816744]
+position = Vector2(19.5, 29)
+shape = SubResource("RectangleShape2D_ofk05")
+
+[node name="DoorBocker" type="StaticBody2D" parent="." unique_id=238774844]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DoorBocker" unique_id=634488829]
+position = Vector2(18, 30)
+shape = SubResource("RectangleShape2D_yar34")

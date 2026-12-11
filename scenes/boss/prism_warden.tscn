@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://rsqwkk8u4jmg"]
+
+[ext_resource type="Script" uid="uid://nym0vupiqg15" path="res://scripts/boss/prism_warden.gd" id="1_2bhpc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1dy18"]
+size = Vector2(110, 162)
+
+[node name="PrismWarden" type="CharacterBody2D" unique_id=1466143141]
+collision_layer = 0
+script = ExtResource("1_2bhpc")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=165774682]
+position = Vector2(0, -70)
+scale = Vector2(1.2, 1.2)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1378627704]
+position = Vector2(-1, -32)
+shape = SubResource("RectangleShape2D_1dy18")

@@ -1,0 +1,233 @@
+[gd_scene format=3 uid="uid://d2qpcjdghxo3x"]
+
+[ext_resource type="Script" uid="uid://0rhegdo1dxyt" path="res://scripts/enemies/haunted_kroco.gd" id="1_0157f"]
+[ext_resource type="Script" uid="uid://k36r57626tax" path="res://scripts/enemies/enemy_healt_bar_skin.gd" id="2_0157f"]
+[ext_resource type="Texture2D" uid="uid://jfwhgf3m7uoe" path="res://assets/enemies/haunted_kroco_spritesheet.png" id="3_gncrk"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_htemk"]
+size = Vector2(44, 44)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dogi2"]
+atlas = ExtResource("3_gncrk")
+region = Rect2(0, 500, 250, 250)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_amc4t"]
+atlas = ExtResource("3_gncrk")
+region = Rect2(250, 500, 250, 250)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jttla"]
+atlas = ExtResource("3_gncrk")
+region = Rect2(500, 500, 250, 250)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a2chd"]
+atlas = ExtResource("3_gncrk")
+region = Rect2(750, 500, 250, 250)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ks28n"]
+atlas = ExtResource("3_gncrk")
+region = Rect2(1000, 500, 250, 250)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1mg3d"]
+atlas = ExtResource("3_gncrk")
+region = Rect2(0, 1000, 250, 250)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3yure"]
+atlas = ExtResource("3_gncrk")
+region = Rect2(250, 1000, 250, 250)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g8fnl"]
+atlas = ExtResource("3_gncrk")
+region = Rect2(500, 1000, 250, 250)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vqf0o"]
+atlas = ExtResource("3_gncrk")
+region = Rect2(750, 1000, 250, 250)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6kp4v"]
+atlas = ExtResource("3_gncrk")
+region = Rect2(1000, 1000, 250, 250)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6hfae"]
+atlas = ExtResource("3_gncrk")
+region = Rect2(0, 750, 250, 250)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kyant"]
+atlas = ExtResource("3_gncrk")
+region = Rect2(250, 750, 250, 250)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ovbq7"]
+atlas = ExtResource("3_gncrk")
+region = Rect2(500, 750, 250, 250)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jpnvr"]
+atlas = ExtResource("3_gncrk")
+region = Rect2(750, 750, 250, 250)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dkifk"]
+atlas = ExtResource("3_gncrk")
+region = Rect2(1000, 750, 250, 250)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qtfld"]
+atlas = ExtResource("3_gncrk")
+region = Rect2(0, 0, 250, 250)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qsu7j"]
+atlas = ExtResource("3_gncrk")
+region = Rect2(250, 0, 250, 250)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8ais3"]
+atlas = ExtResource("3_gncrk")
+region = Rect2(500, 0, 250, 250)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ov8oi"]
+atlas = ExtResource("3_gncrk")
+region = Rect2(750, 0, 250, 250)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fge6i"]
+atlas = ExtResource("3_gncrk")
+region = Rect2(1000, 0, 250, 250)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6tx3d"]
+atlas = ExtResource("3_gncrk")
+region = Rect2(0, 250, 250, 250)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4hqe5"]
+atlas = ExtResource("3_gncrk")
+region = Rect2(250, 250, 250, 250)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wowhv"]
+atlas = ExtResource("3_gncrk")
+region = Rect2(500, 250, 250, 250)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6oxcp"]
+atlas = ExtResource("3_gncrk")
+region = Rect2(750, 250, 250, 250)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yittg"]
+atlas = ExtResource("3_gncrk")
+region = Rect2(1000, 250, 250, 250)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_htemk"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dogi2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_amc4t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jttla")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a2chd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ks28n")
+}],
+"loop": 1,
+"name": &"attack",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1mg3d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3yure")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g8fnl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vqf0o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6kp4v")
+}],
+"loop": 1,
+"name": &"death",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6hfae")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kyant")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ovbq7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jpnvr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dkifk")
+}],
+"loop": 1,
+"name": &"hurt",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qtfld")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qsu7j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8ais3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ov8oi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fge6i")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6tx3d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4hqe5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wowhv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6oxcp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yittg")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[node name="HauntedKroco" type="CharacterBody2D" unique_id=63596771]
+script = ExtResource("1_0157f")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=928828498]
+shape = SubResource("RectangleShape2D_htemk")
+
+[node name="Visual" type="Polygon2D" parent="." unique_id=2128097684]
+visible = false
+
+[node name="Eyes" type="Polygon2D" parent="Visual" unique_id=335221026]
+
+[node name="HealthBarSkin" type="Node" parent="." unique_id=300150662]
+script = ExtResource("2_0157f")
+bar_width = 40.0
+bar_height = 4.0
+bar_y = -40.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1403963430]
+sprite_frames = SubResource("SpriteFrames_htemk")
+animation = &"hurt"
+frame_progress = 0.37658602

@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://ctodsm2sfdntl"]
+
+[ext_resource type="Script" uid="uid://bg6rd8tt17ov4" path="res://scripts/projectiles/violet_crystal_projectile.gd" id="1_3e24l"]
+
+[node name="VioletCrystalProjectile" type="Area2D" unique_id=1583474313]
+script = ExtResource("1_3e24l")
+
+[node name="Visual" type="Sprite2D" parent="." unique_id=1894859876]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1076113659]

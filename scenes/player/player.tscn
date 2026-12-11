@@ -2,12 +2,16 @@
 
 [ext_resource type="Script" uid="uid://b1wlk6yvokqf" path="res://scripts/player/player.gd" id="1_dovo2"]
 [ext_resource type="SpriteFrames" uid="uid://c4u33fjlcg0oe" path="res://resources/characters/bubblebound_frames.tres" id="2_dovo2"]
+[ext_resource type="Script" uid="uid://br775m1u1uatx" path="res://scripts/camera/camera_follow.gd" id="3_gmlin"]
+[ext_resource type="Script" uid="uid://bwr4vx0tbuh5p" path="res://scripts/player/shield_visual.gd" id="3_lvxji"]
+[ext_resource type="Script" uid="uid://6q3c60kwf3c3" path="res://scripts/player/ultimate_controller.gd" id="5_p47bc"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_htemk"]
 radius = 14.0
 height = 56.0
 
 [node name="Player" type="CharacterBody2D" unique_id=1547845108]
+z_index = 1
 script = ExtResource("1_dovo2")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=786677193]
@@ -24,5 +28,23 @@ sprite_frames = ExtResource("2_dovo2")
 animation = &"walk"
 frame_progress = 0.52593666
 
+[node name="ShieldVisual" type="Sprite2D" parent="Visual" unique_id=1349615183]
+visible = false
+z_index = 5
+position = Vector2(0, -13)
+script = ExtResource("3_lvxji")
+
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1760266057]
-zoom = Vector2(2, 2)
+limit_left = 0
+limit_top = 0
+limit_right = 2408
+limit_bottom = 768
+drag_horizontal_enabled = true
+drag_vertical_enabled = true
+drag_top_margin = 0.25
+drag_right_margin = 0.55
+drag_bottom_margin = 0.25
+script = ExtResource("3_gmlin")
+
+[node name="UltimateController" type="Node2D" parent="." unique_id=184874769]
+script = ExtResource("5_p47bc")

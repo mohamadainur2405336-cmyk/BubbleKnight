@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://immpo8yo3s5y"]
 
 [ext_resource type="Script" uid="uid://dlxhyc5bhs5tr" path="res://scripts/enemies/hollow_crawler.gd" id="1_ms73b"]
+[ext_resource type="Script" uid="uid://k36r57626tax" path="res://scripts/enemies/enemy_healt_bar_skin.gd" id="2_knoyy"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_htemk"]
 size = Vector2(44, 44)
@@ -14,3 +15,9 @@ shape = SubResource("RectangleShape2D_htemk")
 [node name="Visual" type="Polygon2D" parent="." unique_id=2128097684]
 
 [node name="Eyes" type="Polygon2D" parent="Visual" unique_id=335221026]
+
+[node name="HealthBarSkin" type="Node" parent="." unique_id=300150662]
+script = ExtResource("2_knoyy")
+bar_width = 40.0
+bar_height = 4.0
+bar_y = -40.0

@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://blkgfmb36iiea"]
+
+[ext_resource type="Script" uid="uid://dijx46sbilgs4" path="res://scripts/cutscene/opening_cutscene.gd" id="1_klhie"]
+
+[node name="OpeningCutscene" type="Node" unique_id=1300662242]
+script = ExtResource("1_klhie")

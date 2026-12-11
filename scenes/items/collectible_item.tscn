@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://brnktduspfn02"]
+
+[ext_resource type="Script" uid="uid://dblcxna3qh0f6" path="res://scripts/inventory/collectible_item.gd" id="1_e6aaw"]
+
+[node name="CollectibleItem" type="Area2D" unique_id=942490411]
+script = ExtResource("1_e6aaw")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1717389532]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1020246924]

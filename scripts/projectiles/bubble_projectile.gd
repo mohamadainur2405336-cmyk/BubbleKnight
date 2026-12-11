@@ -1,67 +1,85 @@
 
 extends Area2D
 
-# ==========================================
-# PROJECTILE CONFIGURATION
-# ==========================================
+# ==================================================
+# BUBBLE PROJECTILE - DAMAGE SYSTEM
+# Godot 4.x
+# ==================================================
 
 const LAUNCH_SPEED: float = 460.0
 const LAUNCH_ACCELERATION: float = 1500.0
-const MAX_DISTANCE: float = 850.0
+
+# Jarak tembak dikurangi dari 850 menjadi 520.
+const MAX_DISTANCE: float = 520.0
 
 const EMERGE_DURATION: float = 0.30
 const EMERGE_DISTANCE: float = 20.0
 
 const INITIAL_SPEED: float = 70.0
 
-const INITIAL_SCALE: float = 0.14
-const FINAL_SCALE: float = 0.32
-const CAPTURE_SCALE: float = 0.78
+const INITIAL_SCALE: float = 0.30
+const FINAL_SCALE: float = 0.70
+const CAPTURE_SCALE: float = 1.00
 
-# Reward sementara untuk musuh biasa
-const ENERGY_REWARD: int = 10
+# Reward hanya diberikan saat musuh biasa mati.
+const ENERGY_REWARD: int = 5
 const COIN_REWARD: int = 20
 
 
 enum ProjectileState {
 	EMERGING,
 	LAUNCHING,
+	IMPACTING,
 	CAPTURING
 }
 
 var state: int = ProjectileState.EMERGING
 
 var direction: Vector2 = Vector2.RIGHT
+
 var spawn_position: Vector2 = Vector2.ZERO
 
 var shooter: Node2D = null
+
 var trapped_enemy: Node2D = null
 
 var emerge_timer: float = 0.0
+
 var current_speed: float = INITIAL_SPEED
+
 var distance_travelled: float = 0.0
 
+var hit_processed: bool = false
+
+
 @onready var visual: AnimatedSprite2D = $Visual
+
 @onready var collision_shape: CollisionShape2D = $CollisionShape2D
 
 
-# ==========================================
+# ==================================================
 # READY
-# ==========================================
+# ==================================================
 
 func _ready() -> void:
 
 	global_position = spawn_position
 
 	monitoring = false
+
 	collision_shape.disabled = true
 
 	if visual.sprite_frames == null:
 
-		push_error("SpriteFrames projectile belum dipasang!")
+		push_error(
+			"SpriteFrames projectile belum dipasang!"
+		)
+
 		return
 
-	if visual.sprite_frames.has_animation("bubble_projectile"):
+	if visual.sprite_frames.has_animation(
+		"bubble_projectile"
+	):
 
 		visual.sprite_frames.set_animation_loop(
 			"bubble_projectile",
@@ -80,28 +98,43 @@ func _ready() -> void:
 		INITIAL_SCALE
 	)
 
-	body_entered.connect(_on_body_entered)
-	area_entered.connect(_on_area_entered)
+	body_entered.connect(
+		_on_body_entered
+	)
+
+	area_entered.connect(
+		_on_area_entered
+	)
 
 
-# ==========================================
-# PHYSICS PROCESS
-# ==========================================
+# ==================================================
+# PHYSICS
+# ==================================================
 
 func _physics_process(delta: float) -> void:
 
-	if state == ProjectileState.EMERGING:
+	match state:
 
-		handle_emergence(delta)
+		ProjectileState.EMERGING:
 
-	elif state == ProjectileState.LAUNCHING:
+			handle_emergence(delta)
 
-		handle_launch(delta)
+		ProjectileState.LAUNCHING:
+
+			handle_launch(delta)
+
+		ProjectileState.IMPACTING:
+
+			pass
+
+		ProjectileState.CAPTURING:
+
+			pass
 
 
-# ==========================================
-# BUBBLE EMERGENCE
-# ==========================================
+# ==================================================
+# EMERGENCE
+# ==================================================
 
 func handle_emergence(delta: float) -> void:
 
@@ -142,9 +175,9 @@ func handle_emergence(delta: float) -> void:
 		start_launch()
 
 
-# ==========================================
+# ==================================================
 # START LAUNCH
-# ==========================================
+# ==================================================
 
 func start_launch() -> void:
 
@@ -163,9 +196,9 @@ func start_launch() -> void:
 	)
 
 
-# ==========================================
+# ==================================================
 # PROJECTILE MOVEMENT
-# ==========================================
+# ==================================================
 
 func handle_launch(delta: float) -> void:
 
@@ -190,9 +223,9 @@ func handle_launch(delta: float) -> void:
 		queue_free()
 
 
-# ==========================================
-# CHECK SHOOTER COLLISION
-# ==========================================
+# ==================================================
+# SHOOTER COLLISION
+# ==================================================
 
 func is_shooter_collision(node: Node) -> bool:
 
@@ -208,27 +241,123 @@ func is_shooter_collision(node: Node) -> bool:
 	return false
 
 
-# ==========================================
-# CAPTURE ENEMY
-# ==========================================
+# ==================================================
+# FIND ENEMY
+# ==================================================
+
+func _find_enemy_target(node: Node) -> Node2D:
+
+	var current: Node = node
+
+	while current != null:
+
+		if (
+			current is Node2D
+			and current.has_method("apply_bubble_damage")
+		):
+
+			return current as Node2D
+
+		current = current.get_parent()
+
+	return null
+
+
+# ==================================================
+# HIT ENEMY
+# ==================================================
 
 func capture_enemy(enemy: Node2D) -> void:
 
 	if state != ProjectileState.LAUNCHING:
 		return
 
+	if hit_processed:
+		return
+
 	if not is_instance_valid(enemy):
 		return
 
-	if not enemy.has_method("trap_by_bubble"):
+	if not enemy.has_method("apply_bubble_damage"):
 
 		queue_free()
+
 		return
 
-	var success = enemy.call("trap_by_bubble")
+	hit_processed = true
 
-	if not success:
-		return
+	# Satu Bubble Shoot memberikan satu damage.
+	var final_hit := bool(
+		enemy.call(
+			"apply_bubble_damage",
+			1
+		)
+	)
+
+	if final_hit:
+
+		# Musuh biasa yang kalah masuk proses capture.
+		_begin_final_capture(enemy)
+
+	else:
+
+		# Boss selalu memakai normal hit.
+		# Boss tidak dimasukkan ke dalam bubble.
+		_begin_normal_hit(enemy)
+
+
+# ==================================================
+# NORMAL HIT
+# ==================================================
+
+func _begin_normal_hit(enemy: Node2D) -> void:
+
+	state = ProjectileState.IMPACTING
+
+	global_position = enemy.global_position
+
+	collision_shape.set_deferred(
+		"disabled",
+		true
+	)
+
+	set_deferred(
+		"monitoring",
+		false
+	)
+
+	var tween := create_tween()
+
+	tween.set_trans(Tween.TRANS_BACK)
+
+	tween.set_ease(Tween.EASE_IN)
+
+	tween.tween_property(
+		visual,
+		"scale",
+		Vector2(0.04, 0.04),
+		0.14
+	)
+
+	tween.parallel().tween_property(
+		visual,
+		"modulate:a",
+		0.0,
+		0.14
+	)
+
+	tween.tween_callback(
+		Callable(self, "queue_free")
+	)
+
+	print("Bubble memberikan damage biasa.")
+
+
+# ==================================================
+# FINAL CAPTURE
+# ==================================================
+
+func _begin_final_capture(enemy: Node2D) -> void:
 
 	state = ProjectileState.CAPTURING
 
@@ -246,7 +375,8 @@ func capture_enemy(enemy: Node2D) -> void:
 		false
 	)
 
-	# Membesarkan bubble
+	visual.modulate = Color.WHITE
+
 	var tween := create_tween()
 
 	tween.tween_property(
@@ -260,31 +390,42 @@ func capture_enemy(enemy: Node2D) -> void:
 		Tween.EASE_OUT
 	)
 
-	# Menahan bubble sebentar
-	tween.tween_interval(0.15)
+	tween.tween_interval(0.20)
 
-	# Bubble pecah
 	tween.tween_property(
 		visual,
 		"scale",
 		Vector2(0.05, 0.05),
-		0.12
+		0.13
 	).set_trans(
 		Tween.TRANS_BACK
 	).set_ease(
 		Tween.EASE_IN
 	)
 
-	tween.tween_callback(_finish_capture)
+	tween.parallel().tween_property(
+		visual,
+		"modulate:a",
+		0.0,
+		0.13
+	)
+
+	tween.tween_callback(
+		Callable(self, "_finish_capture")
+	)
+
+	print("Final bubble capture!")
 
 
-# ==========================================
-# FINISH CAPTURE & GIVE REWARD
-# ==========================================
+# ==================================================
+# FINISH CAPTURE
+# ==================================================
 
 func _finish_capture() -> void:
 
-	# Berikan reward kepada Player
+	if state != ProjectileState.CAPTURING:
+		return
+
 	if is_instance_valid(shooter):
 
 		if shooter.has_method("add_energy"):
@@ -301,19 +442,24 @@ func _finish_capture() -> void:
 				COIN_REWARD
 			)
 
-	# Kalahkan musuh
 	if is_instance_valid(trapped_enemy):
 
 		if trapped_enemy.has_method("defeat_enemy"):
 
-			trapped_enemy.call("defeat_enemy")
+			trapped_enemy.call(
+				"defeat_enemy"
+			)
+
+	print(
+		"Musuh berhasil dikalahkan! Reward diberikan."
+	)
 
 	queue_free()
 
 
-# ==========================================
-# COLLISION WITH BODY
-# ==========================================
+# ==================================================
+# BODY COLLISION
+# ==================================================
 
 func _on_body_entered(body: Node2D) -> void:
 
@@ -323,12 +469,20 @@ func _on_body_entered(body: Node2D) -> void:
 	if is_shooter_collision(body):
 		return
 
-	capture_enemy(body)
+	var enemy := _find_enemy_target(body)
+
+	if enemy != null:
+
+		capture_enemy(enemy)
+
+	else:
+
+		queue_free()
 
 
-# ==========================================
-# COLLISION WITH AREA
-# ==========================================
+# ==================================================
+# AREA COLLISION
+# ==================================================
 
 func _on_area_entered(area: Area2D) -> void:
 
@@ -338,16 +492,8 @@ func _on_area_entered(area: Area2D) -> void:
 	if is_shooter_collision(area):
 		return
 
-	# Area dapat menjadi child dari musuh
-	if area.has_method("trap_by_bubble"):
+	var enemy := _find_enemy_target(area)
 
-		capture_enemy(area)
-		return
+	if enemy != null:
 
-	var enemy_parent := area.get_parent()
-
-	if enemy_parent is Node2D:
-
-		if enemy_parent.has_method("trap_by_bubble"):
-
-			capture_enemy(enemy_parent)
+		capture_enemy(enemy)

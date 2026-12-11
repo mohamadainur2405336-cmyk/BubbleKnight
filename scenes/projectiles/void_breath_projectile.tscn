@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://dt7ylljjox11j"]
+
+[ext_resource type="Script" uid="uid://btwclvwe6ebk1" path="res://scripts/projectiles/bubble_projectile.gd" id="1_2ecfw"]
+[ext_resource type="Texture2D" uid="uid://dmrqud8ucopuu" path="res://assets/boss/void_breath_spritesheet.png" id="2_2ecfw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pe5xr"]
+atlas = ExtResource("2_2ecfw")
+region = Rect2(0, 0, 221, 887)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xdpp7"]
+atlas = ExtResource("2_2ecfw")
+region = Rect2(221, 0, 221, 887)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6m50y"]
+atlas = ExtResource("2_2ecfw")
+region = Rect2(442, 0, 221, 887)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k8jyf"]
+atlas = ExtResource("2_2ecfw")
+region = Rect2(663, 0, 221, 887)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ndxv8"]
+atlas = ExtResource("2_2ecfw")
+region = Rect2(884, 0, 221, 887)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_16or3"]
+atlas = ExtResource("2_2ecfw")
+region = Rect2(1105, 0, 221, 887)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bij7e"]
+atlas = ExtResource("2_2ecfw")
+region = Rect2(1326, 0, 221, 887)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iphtn"]
+atlas = ExtResource("2_2ecfw")
+region = Rect2(1547, 0, 221, 887)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_x6g27"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pe5xr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xdpp7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6m50y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k8jyf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ndxv8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_16or3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bij7e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iphtn")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j5kck"]
+size = Vector2(100, 50)
+
+[node name="VoidBreathProjectile" type="Area2D" unique_id=1453307480]
+script = ExtResource("1_2ecfw")
+
+[node name="Visual" type="AnimatedSprite2D" parent="." unique_id=1273009246]
+scale = Vector2(0.35, 0.35)
+sprite_frames = SubResource("SpriteFrames_x6g27")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1085256822]
+shape = SubResource("RectangleShape2D_j5kck")
